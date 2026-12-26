@@ -2,144 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10141f" media="(prefers-color-scheme: dark)">
 <meta http-equiv="cache-control" content="no-cache">
 <title>Shift calendar</title>
-<meta name="description" content="Pick your shift and see it in Google Calendar, Outlook or Apple Calendar.">
+<meta name="description" content="Pick your shift and add it to your calendar.">
 <style>
-:root{color-scheme:light dark;--bg:#f3f5f9;--fg:#141a2a;--mut:#525c74;--line:#cfd5e2;--panel:#fff;--day:#ffc94d;--dayfg:#3a2600;--night:#2f3f8f;--nightfg:#fff;--btn:#141a2a;--btnfg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#10141f;--fg:#eef1f8;--mut:#a5aec4;--line:#333c52;--panel:#1a2030;--day:#f2b93b;--dayfg:#2b1c00;--night:#5469d4;--nightfg:#fff;--btn:#eef1f8;--btnfg:#10141f}}
+:root{color-scheme:light dark;--bg:#f3f5f9;--fg:#141a2a;--mut:#525c74;--track:#e2e6ef;--on:#fff;--day:#ffc94d;--dayfg:#3a2600;--night:#2f3f8f;--nightfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--fg:#eef1f8;--mut:#a5aec4;--track:#1d2434;--on:#3a4460;--day:#f2b93b;--dayfg:#2b1c00;--night:#5469d4;--nightfg:#fff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-::selection{background:var(--day);color:var(--dayfg)}
-main{max-width:460px;margin:auto;padding:28px 16px 40px}
-h1{font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-h2{font-size:1.15rem;margin:36px 0 12px}
-p{margin:0}.mut{color:var(--mut)}
-fieldset{border:0;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.two{grid-template-columns:repeat(2,1fr)}.two span{height:50px;font-size:1.1rem}
-.one{grid-template-columns:1fr;margin-top:36px}.one span{display:block;place-items:initial;height:auto;padding:14px 16px;font-size:1rem;font-weight:400;text-align:left}
-.one b{display:block;text-align:left;font-size:1.05rem}.one small{display:block;margin-top:3px;font-size:.95rem;line-height:1.45;color:var(--mut)}.one input:checked+span small{color:inherit}
 [hidden]{display:none!important}
-.steps{margin:0;padding-left:1.4em;display:grid;gap:18px}.steps .go{margin-top:8px;margin-left:-1.4em}
-legend{padding:0;margin-bottom:10px;font-weight:600}
-fieldset label{position:relative;cursor:pointer}
-fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-fieldset span{display:grid;place-items:center;height:60px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);font-size:1.5rem;font-weight:700}
-input:checked+span{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
-input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid var(--night);outline-offset:3px}
-#next{margin-top:16px;min-height:1.5em}
-.bar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px}
-.bar strong{font-size:1.05rem}
-.bar button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:10px;display:grid;place-items:center}
+html{-webkit-tap-highlight-color:transparent}
+.seg label,.main,.links>*,.bar button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.main,.bar button{transition:transform .12s ease-out}.main:active{transform:scale(.98)}.bar button:active{transform:scale(.88)}.links>*:active{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--day);color:var(--dayfg)}
+main{max-width:420px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 16px}
+p{margin:0}
+.seg{border:0;margin:0 0 10px;padding:4px;min-width:0;display:flex;gap:4px;background:var(--track);border-radius:12px}
+.seg label{position:relative;flex:1;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;height:44px;border-radius:9px;font-weight:600;color:var(--mut)}
+.seg input:checked+span{background:var(--on);color:var(--fg);box-shadow:0 1px 3px rgb(10 15 40/.18)}
+.seg input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid var(--night);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.bar button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums}
-.grid b{font-size:.8rem;font-weight:600;color:var(--mut);padding:4px 0}
-.grid i{font-style:normal;height:42px;display:grid;place-items:center;border-radius:9px}
-.grid .D{background:var(--day);color:var(--dayfg);font-weight:700}
+.grid b{font-size:.8rem;font-weight:600;color:var(--mut)}
+.grid i{font-style:normal;height:38px;display:grid;place-items:center;border-radius:9px}
 .grid u{text-decoration:none;width:100%}
+.grid .D{background:var(--day);color:var(--dayfg);font-weight:700}
 /* night: right half = starts that evening, left half = ends that morning */
 .grid .N,.grid .E{--l:transparent;--r:transparent;--lt:var(--fg);--rt:var(--fg);font-weight:700;background:linear-gradient(90deg,var(--l) calc(50% - 1px),transparent 0 calc(50% + 1px),var(--r) 0)}
 .grid .E{--l:var(--night);--lt:var(--nightfg)}
 .grid .N{--r:var(--night);--rt:var(--nightfg)}
 .grid .N u,.grid .E u{color:transparent;background:linear-gradient(90deg,var(--lt) 50%,var(--rt) 0);-webkit-background-clip:text;background-clip:text}
 .grid .today{outline:2px solid var(--fg);outline-offset:-2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:.95rem}
-.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:var(--c)}
-.go{display:grid;gap:10px}
-.go a,.go button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:inherit;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center}
-.go a:first-child:not(.alt){background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
-#last{margin-top:16px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);scroll-margin-top:16px;outline:0}
-#last.on{border-color:var(--day);box-shadow:inset 0 0 0 1.5px var(--day)}
-#last h3{font-size:1.05rem;margin:0 0 4px}#last ol{margin:10px 0 0;padding-left:1.3em}#last li+li{margin-top:4px}
-details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-details ol{padding-left:1.3em;margin:8px 0 0}details li{margin:4px 0}
-footer{margin-top:36px;font-size:.92rem;color:var(--mut)}footer p+p{margin-top:8px}
-footer a,details a{color:inherit;text-underline-offset:3px}
+.key{display:flex;gap:20px;justify-content:center;margin:10px 0 20px;font-size:.9rem;color:var(--mut)}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--c)}
+#why{text-align:center;color:var(--mut);font-size:.95rem;margin-bottom:12px}
+.main{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;font-size:1.05rem;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:4px}
+.links a,.links button{font:inherit;font-size:.88rem;color:var(--fg);background:none;border:0;padding:11px 0;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:4px;cursor:pointer}
+#tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--day);color:var(--dayfg);font-size:.95rem}
+footer{margin-top:16px;text-align:center;font-size:.82rem;color:var(--mut)}
+footer a{color:inherit}
 </style>
 </head>
 <body>
 <main>
-<h1>Your shifts, in your own calendar</h1>
-<p class="mut">Pick your shift and add it once. It keeps repeating, with no end date.</p>
-<fieldset id="pick"><legend>Which shift are you on?</legend></fieldset>
-<fieldset id="start" class="two"><legend>What time does your shift start?</legend></fieldset>
-<p id="next" aria-live="polite"></p>
-<div class="bar"><button id="prev" aria-label="Previous month"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg></button><strong id="month"></strong><button id="fwd" aria-label="Next month"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l7 7-7 7"/></svg></button></div>
+<h1>Your shift calendar</h1>
+<fieldset class="seg" id="pick"><legend class="vh">Your shift</legend></fieldset>
+<fieldset class="seg" id="start"><legend class="vh">Start time</legend></fieldset>
+<div class="bar"><button id="prev" aria-label="Previous month"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-6 6 6 6"/></svg></button><strong id="month" aria-live="polite"></strong><button id="fwd" aria-label="Next month"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button></div>
 <div class="grid" id="grid"></div>
-<div class="key"><span style="--c:var(--day)" id="kd"></span><span style="--c:var(--night)" id="kn"></span></div>
-<p class="mut" style="margin-top:8px;font-size:.95rem">Half a day in blue: right half, you start that evening. Left half, you finish that morning.</p>
-<fieldset id="mode" class="one"><legend>Where should your shifts go?</legend>
-<label><input type="radio" name="m" value="new" checked><span><b>A separate calendar</b><small>Its own colour, hide or remove it in one go, and it updates itself. On Android you switch it on once in the app.</small></span></label>
-<label><input type="radio" name="m" value="own"><span><b>A calendar I already have</b><small>Shows in your app without that extra switch. Shifts mix with your own events, don't update, and are slower to remove.</small></span></label></fieldset>
-<h2 id="addh"></h2>
+<div class="key"><span style="--c:var(--day)">Day</span><span style="--c:var(--night)">Night</span></div>
+<fieldset class="seg" id="mode"><legend class="vh">Where to add it</legend>
+<label><input type="radio" name="m" value="new" checked><span>New calendar</span></label>
+<label><input type="radio" name="m" value="own"><span>My calendar</span></label></fieldset>
+<p id="why" aria-live="polite"></p>
 <div id="new">
-<div class="go">
-<a id="google" target="_blank" rel="noopener">Google Calendar</a>
-<a id="owork" target="_blank" rel="noopener">Outlook (work account)</a>
-<a id="ohome" target="_blank" rel="noopener">Outlook.com (personal)</a>
-<a id="apple">iPhone or Mac</a>
-<button id="copy" type="button">Copy calendar link</button>
-</div>
-<section id="last" tabindex="-1"><h3>Android: one last step, only once</h3>
-<p>After you add it, Google may leave the new calendar switched off in the app. To turn yours on:</p>
-<ol><li>Open the <b>Google Calendar</b> app and tap the menu (three lines).</li><li>Scroll to the bottom and tap <b>Settings</b>.</li><li>Under your Google account, tap <b>Show more</b>.</li><li>Tap <b id="cal"></b> and turn on <b>Sync</b>.</li></ol></section>
-<details><summary>The Google button did nothing?</summary>
-<ol><li>Tap <b>Copy calendar link</b> above.</li><li>On a computer, open <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar, Add by URL</a>.</li><li>Paste the link and press <b>Add calendar</b>. It then shows up on your phone.</li></ol></details>
-<details><summary>How do I remove it?</summary><p style="margin-top:8px">It is a separate calendar, so your own events are untouched. Hide it or unsubscribe any time in your calendar's settings.</p></details>
+<a class="main" id="big" target="_blank" rel="noopener"></a>
+<div class="links"><a id="alt" target="_blank" rel="noopener"></a><a id="owork" target="_blank" rel="noopener">Outlook work</a><a id="ohome" target="_blank" rel="noopener">Outlook</a><button id="copy" type="button">Copy</button></div>
 </div>
 <div id="own" hidden>
-<ol class="steps">
-<li><p>Save the file to your phone or computer.</p><div class="go"><a id="file" download></a></div></li>
-<li><p>Open the Google Calendar import page.</p><div class="go"><a class="alt" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Open Google import</a></div></li>
-<li><p>There, choose the file you saved, pick your calendar under <b>Add to calendar</b>, and tap <b>Import</b>. You only need to do it once.</p></li></ol>
-<details><summary>The import page won't open on my phone</summary><p style="margin-top:8px">Turn on <b>Desktop site</b> in your browser menu and try again, or do these steps on a computer. Your shifts then show up on your phone.</p></details>
-<details><summary>iPhone or Outlook?</summary><p style="margin-top:8px">iPhone: open the saved file and add all events to the calendar you want. Outlook on the web: Add calendar, then Upload from file.</p></details>
-<details><summary>How do I remove it?</summary><p style="margin-top:8px">It is 8 or 9 repeating events. Open one from each, tap delete and choose <b>All events</b>.</p></details>
+<a class="main" id="file" download>Download file</a>
+<div class="links"><a id="imp" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Then import it in Google</a></div>
 </div>
-<footer><p>Unofficial, made by a coworker. Site closures, holidays, swaps and overtime are not included. If this differs from your official roster, the roster is right.</p>
-<p>Shift pattern from <a href="https://github.com/phryniszak/viscalendar">viscalendar</a> by phryniszak (MIT licence).</p></footer>
+<p id="tip" role="status" hidden></p>
+<footer>Unofficial, check your roster. Based on <a href="https://github.com/phryniszak/viscalendar">viscalendar</a>.</footer>
 </main>
 <script src="shifts.js"></script><script src="hours.js"></script>
 <script>
 const $=i=>document.getElementById(i),DAY=864e5,ZERO=Date.UTC(2005,9,10);
 const kind=(s,t)=>{const c=shift[s][(((t-ZERO)/DAY)%56+56)%56];return c==='shift-day'?'D':c==='shift-night'||c==='shift-night-st'?'N':''};
-const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
-const fmt=(t,o)=>new Date(t).toLocaleDateString('en-IE',{timeZone:'UTC',...o});
-let s=new URLSearchParams(location.search).get('s')||'';let y=now.getFullYear(),m=now.getMonth();
-try{s=s||localStorage.getItem('shift')||''}catch{}
-s=s.toUpperCase();if(!'ABCD'.includes(s)||s.length!==1)s='A';
-$('pick').insertAdjacentHTML('beforeend',[...'ABCD'].map(x=>`<label><input type="radio" name="s" value="${x}" aria-label="Shift ${x}"${x===s?' checked':''}><span>${x}</span></label>`).join(''));
-let h=new URLSearchParams(location.search).get('h')||'';
-try{h=h||localStorage.getItem('start')||''}catch{}
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),ua=navigator.userAgent;
+const apple=/iPhone|iPad|Macintosh/.test(ua),android=/Android/.test(ua);
+const q=new URLSearchParams(location.search),saved=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let s=(q.get('s')||saved('shift')).toUpperCase(),h=q.get('h')||saved('start'),mode='new',y=now.getFullYear(),m=now.getMonth();
+if(!/^[ABCD]$/.test(s))s='A';
 h=STARTS.find(x=>x.replace(':','')===h.replace(':',''))||'07:30';
-$('start').insertAdjacentHTML('beforeend',STARTS.map(x=>`<label><input type="radio" name="h" value="${x}"${x===h?' checked':''}><span>${x}</span></label>`).join(''));
-let mode='new';
+const opts=(id,name,list,cur,label)=>$(id).insertAdjacentHTML('beforeend',list.map(x=>`<label><input type="radio" name="${name}" value="${x}"${x===cur?' checked':''}><span>${label(x)}</span></label>`).join(''));
+opts('pick','s',[...'ABCD'],s,x=>x);opts('start','h',STARTS,h,x=>x+' start');
 function draw(){
-  $('kd').textContent=`Day, ${h} to ${plus12(h)}`;$('kn').textContent=`Night, ${plus12(h)} to ${h} next morning`;
   const first=Date.UTC(y,m,1),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),pad=(new Date(first).getUTCDay()+6)%7;
-  $('month').textContent=fmt(first,{month:'long',year:'numeric'});
+  $('month').textContent=new Date(first).toLocaleDateString('en-IE',{timeZone:'UTC',month:'long',year:'numeric'});
   let g=['M','T','W','T','F','S','S'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(pad);
   for(let d=1;d<=n;d++){const t=Date.UTC(y,m,d),k=kind(s,t),e=kind(s,t-DAY)==='N',what=[e?'night shift ends '+h:'',k==='D'?'day shift':k==='N'?'night shift starts '+plus12(h):''].filter(Boolean).join(', ');g+=`<i class="${k}${e?' E':''}${t===today?' today':''}"${what?` role="img" aria-label="${d}, ${what}"`:''}><u>${d}</u></i>`}
   $('grid').innerHTML=g;
-  let t=today;while(!kind(s,t))t+=DAY;
-  $('next').innerHTML=`Next on shift ${s}: <b>${t===today?'today':fmt(t,{weekday:'long',day:'numeric',month:'long'})}, ${kind(s,t)==='D'?'day, '+h:'night, '+plus12(h)}</b>${kind(s,t)==='N'?`, until ${fmt(t+DAY,{weekday:'long'})} ${h}`:''}`;
   const url=new URL(`shift-${s.toLowerCase()}-${h.replace(':','')}.ics`,location.href.split(/[?#]/)[0]).href,cal=url.replace(/^https?/,'webcal'),e=encodeURIComponent;
-  const out=h=>`https://outlook.${h}.com/calendar/0/addfromweb?url=${e(url)}&name=${e('Shift '+s)}`;
-  $('cal').textContent='Shift '+s;$('addh').textContent=mode==='new'?`Add shift ${s}, ${h} start, to`:`Import shift ${s}, ${h} start`;
-  $('google').href='https://calendar.google.com/calendar/render?cid='+e(cal);
-  $('owork').href=out('office');$('ohome').href=out('live');$('apple').href=cal;$('copy').dataset.url=url;$('file').href=url.replace('.ics','-import.ics');$('file').textContent=`Download shift ${s}, ${h}`;$('copy').textContent='Copy calendar link';
+  const google=['Google Calendar','https://calendar.google.com/calendar/render?cid='+e(cal)],ios=[/Macintosh/.test(ua)?'Apple Calendar':'iPhone Calendar',cal];
+  const set=(id,[t,u],pre='')=>{$(id).textContent=pre+t;$(id).href=u};
+  set('big',apple?ios:google,'Add to ');set('alt',apple?google:['iPhone',cal]);
+  const out=x=>`https://outlook.${x}.com/calendar/0/addfromweb?url=${e(url)}&name=${e('Shift '+s)}`;
+  $('owork').href=out('office');$('ohome').href=out('live');$('copy').dataset.url=url;$('copy').textContent='Copy';
+  $('file').href=url.replace('.ics','-import.ics');
+  $('new').hidden=mode!=='new';$('own').hidden=mode!=='own';$('tip').hidden=true;
+  $('why').textContent=mode==='new'?'Kept separate. Easy to hide or remove.':'Mixed in with your own events.';
 }
-$('pick').onchange=e=>{s=e.target.value;try{localStorage.setItem('shift',s)}catch{}draw()};
-$('mode').onchange=e=>{mode=e.target.value;$('new').hidden=mode!=='new';$('own').hidden=mode!=='own';draw()};
-$('start').onchange=e=>{h=e.target.value;try{localStorage.setItem('start',h)}catch{}draw()};
+const tip=t=>{$('tip').innerHTML=t;$('tip').hidden=false;$('tip').scrollIntoView({block:'nearest'})};
+const googleTip=()=>{if(android)tip(`Not in the app yet? <b>Settings › Show more › Shift ${s} › Sync</b>`)};
+$('pick').onchange=e=>{s=e.target.value;save('shift',s);draw()};
+$('start').onchange=e=>{h=e.target.value;save('start',h);draw()};
+$('mode').onchange=e=>{mode=e.target.value;draw()};
+$('big').onclick=()=>{if(!apple)googleTip()};
+$('imp').onclick=()=>tip('Choose the file, pick your calendar, tap <b>Import</b>.');
 const go=d=>{const x=new Date(Date.UTC(y,m+d,1));y=x.getUTCFullYear();m=x.getUTCMonth();draw()};
 $('prev').onclick=()=>go(-1);$('fwd').onclick=()=>go(1);
-$('google').onclick=()=>{$('last').classList.add('on');setTimeout(()=>$('last').scrollIntoView({block:'center'}),400)};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('copy').dataset.url);$('copy').textContent='Link copied'}catch{prompt('Copy this link:',$('copy').dataset.url)}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('copy').dataset.url);$('copy').textContent='Copied'}catch{prompt('Copy this link:',$('copy').dataset.url)}};
 draw();
 </script>
 </body>
