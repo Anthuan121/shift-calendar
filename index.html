@@ -47,6 +47,9 @@ input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid 
 .go{display:grid;gap:10px}
 .go a,.go button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:inherit;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center}
 .go a:first-child{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+#last{margin-top:16px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);scroll-margin-top:16px;outline:0}
+#last.on{border-color:var(--day);box-shadow:inset 0 0 0 1.5px var(--day)}
+#last h3{font-size:1.05rem;margin:0 0 4px}#last ol{margin:10px 0 0;padding-left:1.3em}#last li+li{margin-top:4px}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 details ol{padding-left:1.3em;margin:8px 0 0}details li{margin:4px 0}
@@ -73,8 +76,9 @@ footer a,details a{color:inherit;text-underline-offset:3px}
 <a id="apple">iPhone or Mac</a>
 <button id="copy" type="button">Copy calendar link</button>
 </div>
-<p class="mut" style="margin-top:14px"><b>Using the Google Calendar app?</b> The button opens Google Calendar in your browser, because the app can't add calendars by itself. Confirm there, then turn it on in the app:</p>
-<ol style="margin:8px 0 0;padding-left:1.3em"><li>Open the app, tap the menu, then <b>Settings</b>.</li><li>Tap your shift's calendar (tap <b>Show more</b> if you can't see it).</li><li>Turn on <b>Sync</b>. It can take a few minutes to appear.</li></ol>
+<section id="last" tabindex="-1"><h3>Android: one last step, only once</h3>
+<p>After you add it, Google may leave the new calendar switched off in the app. To turn yours on:</p>
+<ol><li>Open the <b>Google Calendar</b> app and tap the menu (three lines).</li><li>Scroll to the bottom and tap <b>Settings</b>.</li><li>Under your Google account, tap <b>Show more</b>.</li><li>Tap <b id="cal"></b> and turn on <b>Sync</b>.</li></ol></section>
 <details><summary>The Google button did nothing?</summary>
 <ol><li>Tap <b>Copy calendar link</b> above.</li><li>On a computer, open <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar, Add by URL</a>.</li><li>Paste the link and press <b>Add calendar</b>. It then shows up on your phone.</li></ol></details>
 <details><summary>How do I remove it?</summary><p style="margin-top:8px">It is added as a separate calendar, so your own events are untouched. Hide it or unsubscribe any time in your calendar's settings.</p></details>
@@ -106,7 +110,7 @@ function draw(){
   $('next').innerHTML=`Next on shift ${s}: <b>${t===today?'today':fmt(t,{weekday:'long',day:'numeric',month:'long'})}, ${kind(s,t)==='D'?'day, '+h:'night, '+plus12(h)}</b>${kind(s,t)==='N'?`, until ${fmt(t+DAY,{weekday:'long'})} ${h}`:''}`;
   const url=new URL(`shift-${s.toLowerCase()}-${h.replace(':','')}.ics`,location.href.split(/[?#]/)[0]).href,cal=url.replace(/^https?/,'webcal'),e=encodeURIComponent;
   const out=h=>`https://outlook.${h}.com/calendar/0/addfromweb?url=${e(url)}&name=${e('Shift '+s)}`;
-  $('addh').textContent=`Add shift ${s}, ${h} start, to`;
+  $('cal').textContent='Shift '+s;$('addh').textContent=`Add shift ${s}, ${h} start, to`;
   $('google').href='https://calendar.google.com/calendar/render?cid='+e(cal);
   $('owork').href=out('office');$('ohome').href=out('live');$('apple').href=cal;$('copy').dataset.url=url;$('copy').textContent='Copy calendar link';
 }
@@ -114,6 +118,7 @@ $('pick').onchange=e=>{s=e.target.value;try{localStorage.setItem('shift',s)}catc
 $('start').onchange=e=>{h=e.target.value;try{localStorage.setItem('start',h)}catch{}draw()};
 const go=d=>{const x=new Date(Date.UTC(y,m+d,1));y=x.getUTCFullYear();m=x.getUTCMonth();draw()};
 $('prev').onclick=()=>go(-1);$('fwd').onclick=()=>go(1);
+$('google').onclick=()=>{$('last').classList.add('on');setTimeout(()=>$('last').scrollIntoView({block:'center'}),400)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('copy').dataset.url);$('copy').textContent='Link copied'}catch{prompt('Copy this link:',$('copy').dataset.url)}};
 draw();
 </script>
