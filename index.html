@@ -21,6 +21,10 @@ h2{font-size:1.15rem;margin:36px 0 12px}
 p{margin:0}.mut{color:var(--mut)}
 fieldset{border:0;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .two{grid-template-columns:repeat(2,1fr)}.two span{height:50px;font-size:1.1rem}
+.one{grid-template-columns:1fr;margin-top:36px}.one span{display:block;place-items:initial;height:auto;padding:14px 16px;font-size:1rem;font-weight:400;text-align:left}
+.one b{display:block;text-align:left;font-size:1.05rem}.one small{display:block;margin-top:3px;font-size:.95rem;line-height:1.45;color:var(--mut)}.one input:checked+span small{color:inherit}
+[hidden]{display:none!important}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:18px}.steps .go{margin-top:8px;margin-left:-1.4em}
 legend{padding:0;margin-bottom:10px;font-weight:600}
 fieldset label{position:relative;cursor:pointer}
 fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -46,7 +50,7 @@ input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid 
 .key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:var(--c)}
 .go{display:grid;gap:10px}
 .go a,.go button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:inherit;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center}
-.go a:first-child{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+.go a:first-child:not(.alt){background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 #last{margin-top:16px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);scroll-margin-top:16px;outline:0}
 #last.on{border-color:var(--day);box-shadow:inset 0 0 0 1.5px var(--day)}
 #last h3{font-size:1.05rem;margin:0 0 4px}#last ol{margin:10px 0 0;padding-left:1.3em}#last li+li{margin-top:4px}
@@ -68,7 +72,11 @@ footer a,details a{color:inherit;text-underline-offset:3px}
 <div class="grid" id="grid"></div>
 <div class="key"><span style="--c:var(--day)" id="kd"></span><span style="--c:var(--night)" id="kn"></span></div>
 <p class="mut" style="margin-top:8px;font-size:.95rem">Half a day in blue: right half, you start that evening. Left half, you finish that morning.</p>
+<fieldset id="mode" class="one"><legend>Where should your shifts go?</legend>
+<label><input type="radio" name="m" value="new" checked><span><b>A separate calendar</b><small>Its own colour, hide or remove it in one go, and it updates itself. On Android you switch it on once in the app.</small></span></label>
+<label><input type="radio" name="m" value="own"><span><b>A calendar I already have</b><small>Shows in your app without that extra switch. Shifts mix with your own events, don't update, and are slower to remove.</small></span></label></fieldset>
 <h2 id="addh"></h2>
+<div id="new">
 <div class="go">
 <a id="google" target="_blank" rel="noopener">Google Calendar</a>
 <a id="owork" target="_blank" rel="noopener">Outlook (work account)</a>
@@ -81,7 +89,17 @@ footer a,details a{color:inherit;text-underline-offset:3px}
 <ol><li>Open the <b>Google Calendar</b> app and tap the menu (three lines).</li><li>Scroll to the bottom and tap <b>Settings</b>.</li><li>Under your Google account, tap <b>Show more</b>.</li><li>Tap <b id="cal"></b> and turn on <b>Sync</b>.</li></ol></section>
 <details><summary>The Google button did nothing?</summary>
 <ol><li>Tap <b>Copy calendar link</b> above.</li><li>On a computer, open <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar, Add by URL</a>.</li><li>Paste the link and press <b>Add calendar</b>. It then shows up on your phone.</li></ol></details>
-<details><summary>How do I remove it?</summary><p style="margin-top:8px">It is added as a separate calendar, so your own events are untouched. Hide it or unsubscribe any time in your calendar's settings.</p></details>
+<details><summary>How do I remove it?</summary><p style="margin-top:8px">It is a separate calendar, so your own events are untouched. Hide it or unsubscribe any time in your calendar's settings.</p></details>
+</div>
+<div id="own" hidden>
+<ol class="steps">
+<li><p>Save the file to your phone or computer.</p><div class="go"><a id="file" download></a></div></li>
+<li><p>Open the Google Calendar import page.</p><div class="go"><a class="alt" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Open Google import</a></div></li>
+<li><p>There, choose the file you saved, pick your calendar under <b>Add to calendar</b>, and tap <b>Import</b>. You only need to do it once.</p></li></ol>
+<details><summary>The import page won't open on my phone</summary><p style="margin-top:8px">Turn on <b>Desktop site</b> in your browser menu and try again, or do these steps on a computer. Your shifts then show up on your phone.</p></details>
+<details><summary>iPhone or Outlook?</summary><p style="margin-top:8px">iPhone: open the saved file and add all events to the calendar you want. Outlook on the web: Add calendar, then Upload from file.</p></details>
+<details><summary>How do I remove it?</summary><p style="margin-top:8px">It is 8 or 9 repeating events. Open one from each, tap delete and choose <b>All events</b>.</p></details>
+</div>
 <footer><p>Unofficial, made by a coworker. Site closures, holidays, swaps and overtime are not included. If this differs from your official roster, the roster is right.</p>
 <p>Shift pattern from <a href="https://github.com/phryniszak/viscalendar">viscalendar</a> by phryniszak (MIT licence).</p></footer>
 </main>
@@ -99,6 +117,7 @@ let h=new URLSearchParams(location.search).get('h')||'';
 try{h=h||localStorage.getItem('start')||''}catch{}
 h=STARTS.find(x=>x.replace(':','')===h.replace(':',''))||'07:30';
 $('start').insertAdjacentHTML('beforeend',STARTS.map(x=>`<label><input type="radio" name="h" value="${x}"${x===h?' checked':''}><span>${x}</span></label>`).join(''));
+let mode='new';
 function draw(){
   $('kd').textContent=`Day, ${h} to ${plus12(h)}`;$('kn').textContent=`Night, ${plus12(h)} to ${h} next morning`;
   const first=Date.UTC(y,m,1),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),pad=(new Date(first).getUTCDay()+6)%7;
@@ -110,11 +129,12 @@ function draw(){
   $('next').innerHTML=`Next on shift ${s}: <b>${t===today?'today':fmt(t,{weekday:'long',day:'numeric',month:'long'})}, ${kind(s,t)==='D'?'day, '+h:'night, '+plus12(h)}</b>${kind(s,t)==='N'?`, until ${fmt(t+DAY,{weekday:'long'})} ${h}`:''}`;
   const url=new URL(`shift-${s.toLowerCase()}-${h.replace(':','')}.ics`,location.href.split(/[?#]/)[0]).href,cal=url.replace(/^https?/,'webcal'),e=encodeURIComponent;
   const out=h=>`https://outlook.${h}.com/calendar/0/addfromweb?url=${e(url)}&name=${e('Shift '+s)}`;
-  $('cal').textContent='Shift '+s;$('addh').textContent=`Add shift ${s}, ${h} start, to`;
+  $('cal').textContent='Shift '+s;$('addh').textContent=mode==='new'?`Add shift ${s}, ${h} start, to`:`Import shift ${s}, ${h} start`;
   $('google').href='https://calendar.google.com/calendar/render?cid='+e(cal);
-  $('owork').href=out('office');$('ohome').href=out('live');$('apple').href=cal;$('copy').dataset.url=url;$('copy').textContent='Copy calendar link';
+  $('owork').href=out('office');$('ohome').href=out('live');$('apple').href=cal;$('copy').dataset.url=url;$('file').href=url.replace('.ics','-import.ics');$('file').textContent=`Download shift ${s}, ${h}`;$('copy').textContent='Copy calendar link';
 }
 $('pick').onchange=e=>{s=e.target.value;try{localStorage.setItem('shift',s)}catch{}draw()};
+$('mode').onchange=e=>{mode=e.target.value;$('new').hidden=mode!=='new';$('own').hidden=mode!=='own';draw()};
 $('start').onchange=e=>{h=e.target.value;try{localStorage.setItem('start',h)}catch{}draw()};
 const go=d=>{const x=new Date(Date.UTC(y,m+d,1));y=x.getUTCFullYear();m=x.getUTCMonth();draw()};
 $('prev').onclick=()=>go(-1);$('fwd').onclick=()=>go(1);
